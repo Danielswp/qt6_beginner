@@ -1,19 +1,27 @@
-#include <QApplication>
-#include <QDebug>
-#include <QThread>
-#include <QElapsedTimer>
 #include "mainwindow.h"
+#include "threaddemo.h"
+
+#include <iostream>
+
+#include <QDebug>
+#include <QApplication>
+
+
 
 
 int main(int argc, char** argv)
 {
     QApplication a(argc, argv);
 
-//    qDebug() << "Test";
+    // MainWindow w;
+    // w.show();
 
-    MainWindow w;
-    w.show();
-
+    //SWP::DEMO_CallMethod();
+    //SWP::DEMO_PrintTest();
+    //SWP::DEMO_PrintTestMutex();
+    //SWP::DEMO_PrintTestOSS();
+    SWP::DEMO_ThisThread();
 
     return a.exec();
 }
+

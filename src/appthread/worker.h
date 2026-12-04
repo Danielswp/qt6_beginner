@@ -1,9 +1,9 @@
-
 #ifndef WORKER_H
 #define WORKER_H
 
 
 #include <QObject>
+#include <QAtomicInt>
 
 
 class Worker : public QObject
