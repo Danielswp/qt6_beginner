@@ -150,3 +150,49 @@ void SWP::func2(int t_ms)
 {
     std::this_thread::sleep_for(std::chrono::seconds(t_ms));
 }
+
+void SWP::DEMO_ThreadParam()
+{
+    // 数据被复制
+    std::string str{"Passing by value"};
+    std::thread t(funcByValue, str, 1);
+    t.join();
+
+    // 引用传递
+    std::string str2{"Passing by reference"};
+    int val = 2;
+    std::thread t2(modifyValues, std::ref(str2), std::ref(val));
+    t2.join();
+
+    std::vector<int> v{1, 2, 3, 4, 5};
+    std::thread t3(printVector, std::cref(v));
+    t3.join();
+}
+
+void SWP::funcByValue(const std::string &str, int val)
+{
+
+    std::ostringstream os;
+    os << "str:" << str << ",val:" << val << "\n";
+    qDebug() << os.str();
+}
+
+void SWP::modifyValues(std::string &str, int &val)
+{
+    str += " (Thread)";
+    val++;
+    std::ostringstream os;
+    os << "str:" << str << ",val:" << val << "\n";
+    qDebug() << os.str();
+}
+
+
+void SWP::printVector(const std::vector<int> &v)
+{
+    std::ostringstream os;
+    os << "Vector:";
+    for(int num : v){
+        os << num << " ";
+    }
+    qDebug() << os.str();
+}

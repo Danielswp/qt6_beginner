@@ -7,8 +7,6 @@
 #include <QApplication>
 
 
-
-
 int main(int argc, char** argv)
 {
     QApplication a(argc, argv);
@@ -20,8 +18,12 @@ int main(int argc, char** argv)
     //SWP::DEMO_PrintTest();
     //SWP::DEMO_PrintTestMutex();
     //SWP::DEMO_PrintTestOSS();
-    SWP::DEMO_ThisThread();
+    //SWP::DEMO_ThisThread();
+    SWP::DEMO_ThreadParam();
+
 
     return a.exec();
 }
+
+
 
