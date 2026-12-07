@@ -11,6 +11,16 @@ namespace SWP{
     void DEMO_PrintTestOSS();
     void DEMO_ThisThread();
     void DEMO_ThreadParam();
+    void DEMO_Return();
+    void DEMO_MoveThread();
+    void DEMO_Joinable();
+    void DEMO_Detach();
+    void DEMO_Jthread();
+    void DEMO_Yield();
+    void DEMO_Cancel();
+
+    void DEMO_QThreadPool();
+
 
     void func1();
     void func2(int t_ms);

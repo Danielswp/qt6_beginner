@@ -32,7 +32,7 @@ void SWP_DEMO_CAST::demoStatic()
     Derived* pd = static_cast<Derived*>(pbd); // 程序员自己保证 pbd 真的指向 Derived
     pd->onlyDerived();                     // OK
 
-    // ⚠️ 下面这种 static_cast 编译能过，但运行是 UB：
+    //️ 下面这种 static_cast 编译能过，但运行是 UB：
     // Base* realBase = new Base;
     // Derived* bad = static_cast<Derived*>(realBase); // 千万别这么干
     delete pbd;
@@ -77,7 +77,7 @@ void SWP_DEMO_CAST::demoConst()
     // 但注意：如果原对象真的是 const，通过 const_cast 去写它是未定义行为！
     const int x = 10;
     int* px = const_cast<int*>(&x);
-    // *px = 20;                // ❌ UB！x 本来就是只读的
+    // *px = 20;                // UB！x 本来就是只读的
 }
 
 void SWP_DEMO_CAST::old_c_print(char *s)
